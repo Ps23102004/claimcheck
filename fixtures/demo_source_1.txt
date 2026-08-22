@@ -1,0 +1,16 @@
+Northwind Robotics — Company Backgrounder
+
+Northwind Robotics was founded in 2016 in Portland, Oregon, by Elena Cho and
+Marcus Bell. The company builds warehouse picking robots under the brand name
+PickerBot.
+
+In 2021, Northwind raised a $40 million Series B round led by Cascade
+Ventures. The PickerBot 3 model, released in 2023, can pick up to 1,200
+items per hour.
+
+Northwind's manufacturing plant is located in Salem, Oregon, and employs
+approximately 180 people. The company has never operated a facility outside
+the state of Oregon.
+
+Northwind's CEO, Elena Cho, previously worked as a robotics engineer at
+Boston Dynamics for six years before founding Northwind.

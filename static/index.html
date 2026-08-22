@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>claimcheck</title>
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">&#9671;</span>
+      <div>
+        <h1>claimcheck</h1>
+        <p class="tagline">Every sentence, checked against the sources you gave it.</p>
+      </div>
+    </div>
+    <div class="counts" id="counts" role="status" aria-live="polite" aria-label="Verdict counts"></div>
+  </header>
+
+  <section class="input-panel glass" id="inputPanel" data-collapsed="false">
+    <div class="input-panel-head" id="inputPanelHead" role="button" tabindex="0" aria-expanded="true" aria-controls="inputBody">
+      <h2>Answer &amp; sources</h2>
+      <span class="collapse-chevron" aria-hidden="true">&#9660;</span>
+    </div>
+    <div class="input-body" id="inputBody">
+      <div class="input-row">
+        <label for="answerInput">The AI answer to check</label>
+        <textarea id="answerInput" placeholder="Paste the AI's answer here&hellip;"></textarea>
+      </div>
+
+      <div class="input-row">
+        <label>Sources it was given</label>
+        <div class="sources-list" id="sourcesList"></div>
+        <div class="source-add">
+          <button type="button" id="addPasteSource">+ paste text</button>
+          <label class="file-btn">+ upload .txt / .md<input type="file" id="fileInput" multiple accept=".txt,.md,text/plain,text/markdown"></label>
+        </div>
+      </div>
+
+      <div id="bannerHost"></div>
+
+      <div class="input-actions">
+        <label class="toggle"><input type="checkbox" id="noLlmToggle"> retrieval only, no verdicts (--no-llm)</label>
+        <button type="button" id="loadDemoBtn" class="btn-ghost">Load demo</button>
+        <button type="button" id="runBtn" class="btn-primary">Check claims</button>
+      </div>
+
+      <p class="disclaimer">
+        claimcheck checks each claim against <strong>the sources you gave it</strong> &mdash;
+        it is not a fact-checker against reality, and an <em>unsupported</em> verdict means
+        "not found in these sources," not "false."
+      </p>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <article class="document glass" id="documentPane" aria-label="Checked answer, claims underlined by verdict">
+      <div class="document-empty" id="documentEmpty">Paste an answer and its sources above, then run a check.</div>
+      <div class="document-loading" id="documentLoading" hidden>
+        <span class="spinner" aria-hidden="true"></span> Splitting, retrieving, judging&hellip;
+      </div>
+      <div class="document-text" id="documentText" hidden tabindex="-1"></div>
+      <div class="unlocated-note" id="unlocatedNote" hidden></div>
+    </article>
+
+    <aside class="evidence-panel glass" id="evidencePanel" data-open="false" aria-hidden="true" aria-label="Evidence detail" role="dialog">
+      <button class="evidence-close" id="evidenceClose" aria-label="Close evidence panel">&#10005;</button>
+      <div id="evidenceContent"></div>
+    </aside>
+  </main>
+
+  <footer class="meta" id="footerMeta"></footer>
+</div>
+
+<div class="scrim" id="scrim" data-open="false"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
